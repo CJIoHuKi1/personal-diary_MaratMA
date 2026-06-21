@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Личный дневник{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>📖 Личный дневник</h1>
+            <nav>
+                <a href="{{ url_for('index') }}">Главная</a>
+                <a href="{{ url_for('add') }}">➕ Новая запись</a>
+                <a href="{{ url_for('filter_week') }}">📅 За неделю</a>
+            </nav>
+            <form action="{{ url_for('search') }}" method="GET" class="search-form">
+                <input type="text" name="q" placeholder="🔍 Поиск..." value="{{ request.args.get('q', '') }}">
+                <button type="submit">Найти</button>
+            </form>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <p>© 2024 Личный дневник | Сделано с ❤️</p>
+        </div>
+    </footer>
+</body>
+</html>

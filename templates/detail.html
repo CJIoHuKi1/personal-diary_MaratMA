@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ entry.title }}{% endblock %}
+
+{% block content %}
+    <div class="entry-detail">
+        <h2>{{ entry.title }}</h2>
+        <p class="entry-date">📅 {{ entry.created_at }}</p>
+        <div class="entry-content">
+            <p>{{ entry.content }}</p>
+        </div>
+        <div class="entry-actions">
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">← На главную</a>
+            <a href="{{ url_for('edit', entry_id=entry.id) }}" class="btn btn-edit">✏️ Редактировать</a>
+            <form action="{{ url_for('delete', entry_id=entry.id) }}" method="POST" style="display: inline;">
+                <button type="submit" class="btn btn-danger" onclick="return confirm('Удалить запись?')">🗑️ Удалить</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

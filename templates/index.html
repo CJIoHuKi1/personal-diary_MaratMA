@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+    <h2>📝 Мои записи</h2>
+    
+    {% if entries %}
+        <div class="entries-list">
+            {% for entry in entries %}
+                <div class="entry-card">
+                    <h3>{{ entry.title }}</h3>
+                    <p class="entry-date">📅 {{ entry.created_at }}</p>
+                    <p class="entry-preview">{{ entry.content[:150] }}{% if entry.content|length > 150 %}...{% endif %}</p>
+                    <div class="entry-actions">
+                        <a href="{{ url_for('detail', entry_id=entry.id) }}" class="btn btn-primary">Читать</a>
+                        <a href="{{ url_for('edit', entry_id=entry.id) }}" class="btn btn-edit">✏️ Редактировать</a>
+                        <form action="{{ url_for('delete', entry_id=entry.id) }}" method="POST" style="display: inline;">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Удалить запись?')">🗑️ Удалить</button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>😊 Пока нет записей. Создайте первую!</p>
+            <a href="{{ url_for('add') }}" class="btn btn-primary">➕ Создать запись</a>
+        </div>
+    {% endif %}
+{% endblock %}
